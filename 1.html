@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diniy Bilimlar Test Platformasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--success);
+        }
+
+        /* Variant Grid */
+        .variants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .variant-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .variant-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+
+        .variant-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+
+        .variant-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .variant-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .variant-card p {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .start-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .start-btn:hover {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            transform: scale(1.05);
+        }
+
+        /* Test Container */
+        .test-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            display: none;
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .test-header h2 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            flex-grow: 1;
+        }
+
+        .question-counter {
+            background: var(--success);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .back-to-menu {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .back-to-menu:hover {
+            background: #5a6268;
+            transform: scale(1.05);
+        }
+
+        .question {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            color: var(--dark);
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .options {
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+
+        .option.selected {
+            background: #d1e7dd;
+            border-color: var(--success);
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .option-letter {
+            background: var(--primary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .option-text {
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .test-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .control-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 150px;
+            justify-content: center;
+        }
+
+        .control-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            display: none;
+        }
+
+        .results-container h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(var(--success) 0% 0%, #eee 0% 100%);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-inner {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .score-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .score-text {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .result-details {
+            margin-top: 30px;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 200px;
+            justify-content: center;
+        }
+
+        .restart-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .home-btn {
+            background: #e9ecef;
+            color: var(--dark);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #666;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+            
+            .variants-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .test-container {
+                padding: 20px;
+            }
+            
+            .test-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .test-header h2 {
+                text-align: center;
+            }
+            
+            .back-to-menu, .question-counter {
+                align-self: center;
+            }
+            
+            .question {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            .option {
+                padding: 12px;
+                gap: 10px;
+            }
+            
+            .option-letter {
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+            }
+            
+            .test-controls {
+                flex-direction: column;
+            }
+            
+            .control-btn {
+                min-width: 100%;
+            }
+            
+            .results-container {
+                padding: 25px;
+            }
+            
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .score-inner {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .score-value {
+                font-size: 2.2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 20px 0;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .variant-card {
+                padding: 20px;
+            }
+            
+            .variant-number {
+                width: 40px;
+                height: 40px;
+                line-height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .results-container h2 {
+                font-size: 1.8rem;
+            }
+            
+            .result-item {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h1>Diniy Bilimlar Test Platformasi</h1>
+            <p>20 ta variantdan iborat diniy bilimlar testi. Har bir variantda 3 ta savol mavjud. O'z bilimingizni sinab ko'ring!</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="variants-grid" id="variantsGrid">
+            <!-- Variant kartalari JavaScript orqali yuklanadi -->
+        </div>
+
+        <div class="test-container" id="testContainer">
+            <div class="test-header">
+                <h2 id="variantTitle">Variant № 1</h2>
+                <button class="back-to-menu" id="backToMenuBtn">
+                    <i class="fas fa-arrow-left"></i> Bosh Menyuga Qaytish
+                </button>
+                <div class="question-counter">
+                    Savol: <span id="currentQuestion">1</span>/3
+                </div>
+            </div>
+            
+            <div class="question" id="questionText">
+                Savol matni bu yerga yuklanadi...
+            </div>
+            
+            <div class="options" id="optionsContainer">
+                <!-- Variantlar bu yerga yuklanadi -->
+            </div>
+            
+            <div class="test-controls">
+                <button class="control-btn" id="prevBtn">
+                    <i class="fas fa-arrow-left"></i> Oldingi
+                </button>
+                <button class="control-btn" id="nextBtn">
+                    Keyingi <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="control-btn" id="submitBtn" style="display: none;">
+                    <i class="fas fa-paper-plane"></i> Testni Tugatish
+                </button>
+            </div>
+        </div>
+
+        <div class="results-container" id="resultsContainer">
+            <h2>Test Natijalari</h2>
+            <div class="score-circle" id="scoreCircle">
+                <div class="score-inner">
+                    <div class="score-value" id="scoreValue">0%</div>
+                    <div class="score-text" id="scoreText">Natija</div>
+                </div>
+            </div>
+            
+            <div class="result-details">
+                <div class="result-item">
+                    <span>To'g'ri javoblar:</span>
+                    <span id="correctCount">0</span>
+                </div>
+                <div class="result-item">
+                    <span>Noto'g'ri javoblar:</span>
+                    <span id="incorrectCount">0</span>
+                </div>
+                <div class="result-item">
+                    <span>Test vaqti:</span>
+                    <span id="testTime">0:00</span>
+                </div>
+                <div class="result-item">
+                    <span>Variant:</span>
+                    <span id="resultVariant">№ 1</span>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn restart-btn" id="restartBtn">
+                    <i class="fas fa-redo"></i> Qayta Boshlash
+                </button>
+                <button class="action-btn home-btn" id="homeBtn">
+                    <i class="fas fa-home"></i> Bosh Menyuga Qaytish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Diniy Bilimlar Test Platformasi &copy; 2023 | Barcha huquqlar himoyalangan</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Ushbu test diniy bilimlarni o'rganish va mustahkamlash uchun mo'ljallangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Test ma'lumotlari - TO'LIQ 20 TA VARIANT
+        const testData = [
+            {
+                id: 1,
+                title: "Variant № 1",
+                questions: [
+                    {
+                        question: "1. Tasavvuf tushunchasi va uning mohiyati haqida ma'lumot bering.",
+                        options: [
+                            "A) Din ilmiy va falsafiy jihatdan o‘rganadi",
+                            "B) Islomning ichki ma’naviyat va ma’rifat yo‘li, Allohga yaqin bo‘lish istagi",
+                            "C) Dinlar tarixini qiyosiy o‘rganish",
+                            "D) Din va siyosat munosabatlarini tadqiq qilish"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Islom dinining paydo bo'lishi haqida ma'lumot bering.",
+                        options: [
+                            "A) 7-asrda Muhammad (s.a.v.) vahiy olgan davrda Arabistonda boshlangan",
+                            "B) 5-asrda Hindistonda paydo bo'lgan",
+                            "C) Yahudiylikning bir bo'limi sifatida shakllangan",
+                            "D) Xristianlikdan keyin 12-asrda vujudga kelgan"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "3. Islom niqobidagi ekstremizmning g'oyaviy ildizlari.",
+                        options: [
+                            "A) Qur'on va hadislarning tinchlik mazmuni",
+                            "B) Tasavvufiy tafakkurning rivojlanishi",
+                            "C) Din talqinida zo'ravonlik va radikal g'oyalarni qo'llash",
+                            "D) Ilohiyotning falsafiy talqini"
+                        ],
+                        correct: 2
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Variant № 2",
+                questions: [
+                    {
+                        question: "1. Hinduiylik dini haqida ma'lumot bering.",
+                        options: [
+                            "A) Islom dinining bir tarmog'i",
+                            "B) Qadimgi Hindistonda vujudga kelgan, ko'p xudoli din",
+                            "C) Faqat bir xudoga e'tiqod qilish",
+                            "D) 19-asrda Yevropada paydo bo'lgan harakat"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Zardushtiylik dini haqida yozing.",
+                        options: [
+                            "A) Xitoy milliy dini",
+                            "B) Qadimgi Eron dinida yorug'lik va zulmat kurashi konsepsiyasi",
+                            "C) Arabiston yarim orolidagi qabilaviy e'tiqod",
+                            "D) Yahudiylikning bir oqimi"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Milliy dinlar va ularning o'ziga xos xususiyatlari.",
+                        options: [
+                            "A) Faqat xalqaro dinlar mavjud",
+                            "B) Ma'lum bir xalq yoki mintaqaga xos bo'lgan diniy e'tiqodlar",
+                            "C) Barcha dinlar butun dunyoda tarqalgan",
+                            "D) Faqat ruhoniylarga xos dinlar"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Variant № 3",
+                questions: [
+                    {
+                        question: "1. Buddaviylik dini paydo bo'lish tarixi haqida yozing.",
+                        options: [
+                            "A) 6-asrda Siddharta Gautama tomonidan Hindistonda asos solingan",
+                            "B) Arabistonda paydo bo'lgan",
+                            "C) Xitoyda Konfutsiy tomonidan yaratilgan",
+                            "D) Eron dinining bir qismi"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "2. Yahudiylik dinining muqaddas kitobi, ta'limoti, an'ana va marosimlari haqida ma'lumot bering.",
+                        options: [
+                            "A) Avesto asosiy kitob hisoblanadi",
+                            "B) Tavrot (Tora), diniy qonunlar, Shabbat, Pasxa bayrami",
+                            "C) Injil va pravoslav marosimlari",
+                            "D) Tripitaka va ibodat yog'ochlari"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Hinduiylik dinining o'ziga xos xususiyatlari.",
+                        options: [
+                            "A) Faqat bitta xudo mavjud",
+                            "B) Karma, reenkarnatsiya, Vedalar, kastalar tizimi",
+                            "C) Din va davlat birligi",
+                            "D) Islom dini bilan bir xil e'tiqodlar"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Variant № 4",
+                questions: [
+                    {
+                        question: "1. Tasavvuf tushunchasi va uning mohiyati haqida ma'lumot bering.",
+                        options: [
+                            "A) Din ilmiy va falsafiy jihatdan o'rganadi",
+                            "B) Islomning ichki ma'naviyat va ma'rifat yo'li, Allohga yaqin bo'lish istagi",
+                            "C) Dinlar tarixini qiyosiy o'rganish",
+                            "D) Din va siyosat munosabatlarini tadqiq qilish"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Zardushtiylik ta'limoti haqida ma'lumot bering.",
+                        options: [
+                            "A) Butparastlikka asoslangan",
+                            "B) Xudo Ahura Mazda va yorug'lik-zulmat kurashiga e'tiqod",
+                            "C) Faqat Hindistonda tarqalgan",
+                            "D) Islomning bir mazhabi"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Zamonaviy diniy harakatlar va sektalar.",
+                        options: [
+                            "A) Faqat qadimgi dinlar mavjud",
+                            "B) Yangi diniy guruhlar, ba'zan an'anaviy dindan ajralgan",
+                            "C) Barcha dinlar bir xil",
+                            "D) Faqat siyosiy tashkilotlar"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "Variant № 5",
+                questions: [
+                    {
+                        question: "1. Islom dinidagi mazhablar haqida ma'lumot bering.",
+                        options: [
+                            "A) Faqat bitta mazhab mavjud",
+                            "B) Sunniylik, shialik, xorijiylik kabi asosiy yo'nalishlar",
+                            "C) Barcha mazhablar bir xil",
+                            "D) Faqat Hindistonda tarqalgan"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Buddaviylik dinining paydo bo'lish tarixi, asosiy ta'limotlari, oqimlari va manbalari haqida ma'lumot bering.",
+                        options: [
+                            "A) Arabistonda paydo bo'lgan",
+                            "B) Siddharta Gautama, To'rt olg'a haqiqat, Theravada, Mahayana, Tripitaka",
+                            "C) Faqat Xitoyda tarqalgan",
+                            "D) Yahudiylikdan kelib chiqqan"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Tripitaka va buddaviylikning muqaddas manbalari.",
+                        options: [
+                            "A) Tavrot, Zabur, Injil",
+                            "B) Vinaya, Sutta, Abhidhamma to'plamlari",
+                            "C) Avesto va G'athalar",
+                            "D) Qur'on va Hadis"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "Variant № 6",
+                questions: [
+                    {
+                        question: "1. Islom oqimlari va yo'nalishlarining paydo bo'lishi sabablari, e'tiqodidagi bo'linishlarning sabablari va oqibatlari haqida ma'lumot bering.",
+                        options: [
+                            "A) Hech qachon bo'linish bo'lmagan",
+                            "B) Siyosiy, ijtihod va talqin tafovutlari natijasida shakllangan",
+                            "C) Faqat geografik sabablar",
+                            "D) Boshqa dinlar ta'siri"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Milliy dinlar haqida ma'lumot bering.",
+                        options: [
+                            "A) Butun dunyoda bir xil",
+                            "B) Ma'lum bir millatga xos bo'lgan diniy e'tiqodlar",
+                            "C) Faqat 20-asrda paydo bo'lgan",
+                            "D) Din emas, folklor"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Buddaviylik dinining paydo bo'lish tarixi, asosiy ta'limotlari, oqimlari va manbalari.",
+                        options: [
+                            "A) 10-asrda Yevropada",
+                            "B) 6-asrda Hindistonda, To'rt olg'a haqiqat, Theravada va Mahayana, Tripitaka",
+                            "C) Faqat Tibetda",
+                            "D) Islomdan keyin paydo bo'lgan"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 7,
+                title: "Variant № 7",
+                questions: [
+                    {
+                        question: "1. Tasavvuf tushunchasi va uning mohiyati haqida ma'lumot bering.",
+                        options: [
+                            "A) Din ilmiy va falsafiy jihatdan o'rganadi",
+                            "B) Islomning ichki ma'naviyat va ma'rifat yo'li, Allohga yaqin bo'lish istagi",
+                            "C) Dinlar tarixini qiyosiy o'rganish",
+                            "D) Din va siyosat munosabatlarini tadqiq qilish"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Xristianlikning paydo bo'lishi, aqidalari, asosiy yo'nalishlari, ta'limotlari va manbalari haqida ma'lumot bering.",
+                        options: [
+                            "A) 7-asrda Arabistonda",
+                            "B) 1-asrda Iso Masih hayoti va ta'limotlari asosida, Trinitet, Katolitsizm, Protestanism, Injil",
+                            "C) Faqat Sharqda tarqalgan",
+                            "D) Buddaviylikdan kelib chiqqan"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Avestoning tarkibiy tuzilishi.",
+                        options: [
+                            "A) Faqat bir qismdan iborat",
+                            "B) Yasna, Visparad, Vendidad, Yashts, Xorde Avesto",
+                            "C) Tavrot va Injil",
+                            "D) Tripitaka va sutralar"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 8,
+                title: "Variant № 8",
+                questions: [
+                    {
+                        question: "1. Sunniylik va shialik yo'nalishlarining paydo bo'lishi va ular e'tiqodidagi farqlar haqida ma'lumot bering.",
+                        options: [
+                            "A) Farqlar yo'q",
+                            "B) Xalifa tanlash masalasida, imomat, fiqh va aqida farqlari",
+                            "C) Faqat marosimlarda farq",
+                            "D) Barchasi bir xil"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Zardushtiylik dinida qiyomat va oxirat dunyosi haqida ma'lumot bering.",
+                        options: [
+                            "A) Qiyomat mavjud emas",
+                            "B) Qiyomat, ko'prik Chinvat, jannat va do'zax tasavvurlari",
+                            "C) Faqat hayot mavjud",
+                            "D) Islom bilan bir xil"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Yoshlarni internet va ijtimoiy tarmoqlardagi axborot xurujlaridan asrashning dolzarb masalalari.",
+                        options: [
+                            "A) Muhim emas",
+                            "B) Media savodxonligi, tanqidiy fikrlash, ota-ona nazorati",
+                            "C) Faqat hukumat mas'uliyati",
+                            "D) Barcha axborot ishonchli"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 9,
+                title: "Variant № 9",
+                questions: [
+                    {
+                        question: "1. Zardushtiylik ta'limoti haqida ma'lumot bering.",
+                        options: [
+                            "A) Butparastlik",
+                            "B) Ahura Mazda, yaxshi fikr, so'z, ish, oxirat e'tiqodi",
+                            "C) Faqat Hindistonda",
+                            "D) Islomning bir qismi"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Tasavvuf tushunchasi va uning mohiyati haqida ma'lumot bering.",
+                        options: [
+                            "A) Din ilmiy va falsafiy jihatdan o'rganadi",
+                            "B) Islomning ichki ma'naviyat va ma'rifat yo'li, Allohga yaqin bo'lish istagi",
+                            "C) Dinlar tarixini qiyosiy o'rganish",
+                            "D) Din va siyosat munosabatlarini tadqiq qilish"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Hanafiy mazhabi rivojida Markaziy Osiyo faqihlarining roli va hissasi.",
+                        options: [
+                            "A) Hech qanday roli yo'q",
+                            "B) Abu Hanifa, Markaziy Osiyoda mazhabning tarqalishi",
+                            "C) Faqat Arabiston faqihlari",
+                            "D) Barcha mazhablar bir xil"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 10,
+                title: "Variant № 10",
+                questions: [
+                    {
+                        question: "1. Avesto kitobining paydo bo'lishi va qayta tiklanishi haqida ma'lumot bering.",
+                        options: [
+                            "A) 19-asrda yozilgan",
+                            "B) Qadimgi Eron, Zaratushtra, Sosoniylar davrida to'plangan",
+                            "C) Arabistonda yaratilgan",
+                            "D) Hind diniy matni"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Islom dinidagi mazhablar haqida ma'lumot bering.",
+                        options: [
+                            "A) Faqat bitta mazhab",
+                            "B) Sunniylik, shialik, xorijiylik kabi asosiy yo'nalishlar",
+                            "C) Barchasi bir xil",
+                            "D) Faqat fiqhga oid"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Hinduiylik ta'limoti va manbalari.",
+                        options: [
+                            "A) Faqat bir kitob",
+                            "B) Vedalar, Upanishadlar, Bhagavad Gita",
+                            "C) Avesto va G'athalar",
+                            "D) Injil va Tavrot"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 11,
+                title: "Variant № 11",
+                questions: [
+                    {
+                        question: "1. Buddaviylik dinining paydo bo'lish tarixi, asosiy ta'limotlari, oqimlari va manbalari haqida ma'lumot bering.",
+                        options: [
+                            "A) Arabistonda paydo bo'lgan",
+                            "B) 6-asrda Siddharta Gautama, To'rt olg'a haqiqat, Theravada, Mahayana, Tripitaka",
+                            "C) Faqat Xitoyda",
+                            "D) Yahudiylikdan kelib chiqqan"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Xristianlik dini oqimlari haqida ma'lumot bering.",
+                        options: [
+                            "A) Faqat bitta oqim",
+                            "B) Katolitsizm, Pravoslaviye, Protestanism",
+                            "C) Faqat Sharqda",
+                            "D) Islomning bir qismi"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Zardushtiylik dinining vujudga kelishi.",
+                        options: [
+                            "A) 10-asrda Yevropada",
+                            "B) Qadimgi Eron, Zaratushtra payg'ambar",
+                            "C) Arabistonda",
+                            "D) Xitoyda"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 12,
+                title: "Variant № 12",
+                questions: [
+                    {
+                        question: "1. Islom dini paydo bo'lishidagi ijtimoiy — siyosiy, madaniy sharoit haqida yozing.",
+                        options: [
+                            "A) Hech qanday sharoit ta'sir ko'rsatmagan",
+                            "B) Arabiston yarim orolida qabilaviy tuzum, butparastlik, savdo yo'llari",
+                            "C) Faqat iqlim ta'siri",
+                            "D) Boshqa dinlar yo'q"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Moturidiylik va ash'ariylik maktablari va Hanafiy mazhabi rivojida Markaziy Osiyo faqihlarining roli va hissasi haqida ma'lumot bering.",
+                        options: [
+                            "A) Hech qanday roli yo'q",
+                            "B) Aqidaviy maktablar, Abu Hanifa an'analarini rivojlantirish",
+                            "C) Faqat Arabistonda",
+                            "D) Barcha mazhablar bir xil"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Axborot urushi va uning mazmuni.",
+                        options: [
+                            "A) Harbiy urush",
+                            "B) Ma'lumotni boshqarish, g'oyaviy ta'sir, manipulyatsiya",
+                            "C) Iqtisodiy kurash",
+                            "D) Sport musobaqasi"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 13,
+                title: "Variant № 13",
+                questions: [
+                    {
+                        question: "1. Zardushtiylikning teologik tizimi va diniy marosimlari haqida ma'lumot bering.",
+                        options: [
+                            "A) Teologiya yo'q",
+                            "B) Ahura Mazda, Amesha Spentalar, otashparastlik marosimlari",
+                            "C) Faqat qurbonlik",
+                            "D) Islom bilan bir xil"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Milliy dinlar va ularning turlari haqida yozing.",
+                        options: [
+                            "A) Faqat 3 turi bor",
+                            "B) Shintoizm, Konfutsiylik, Taoizm, Zardushtiylik",
+                            "C) Barcha dinlar xalqaro",
+                            "D) Faqat Yevropada"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Yoshlarni internet va ijtimoiy tarmoqlardagi axborot xurujlaridan asrashning dolzarb masalalari.",
+                        options: [
+                            "A) Muhim emas",
+                            "B) Media savodxonligi, tanqidiy fikrlash, ota-ona nazorati",
+                            "C) Faqat hukumat mas'uliyati",
+                            "D) Barcha axborot ishonchli"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 14,
+                title: "Variant № 14",
+                questions: [
+                    {
+                        question: "1. Zardushtiylik dinida dafn marosimlari haqida ma'lumot bering.",
+                        options: [
+                            "A) Odatiy dafn",
+                            "B) 'Sokma' — murdani burgutlarga berish",
+                            "C) Krematsiya",
+                            "D) Suvga topshirish"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Diniy e'tiqodlarning evolyutsiyasi: politeizm, genoteizm, monoteizm haqida ma'lumot bering.",
+                        options: [
+                            "A) Barcha dinlar bir xil",
+                            "B) Ko'p xudolik, bosh xudoga e'tiqod, yagona xudolik",
+                            "C) Faqat monoteizm mavjud",
+                            "D) Evolyutsiya yo'q"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Kiber makonda diniy e'tiqod targ'ibotining ijtimoiy xavfi.",
+                        options: [
+                            "A) Xavf yo'q",
+                            "B) Radikal g'oyalar tarqalishi, yoshlarni jalb qilish",
+                            "C) Faqat ijobiy ta'sir",
+                            "D) Barcha targ'ibot xavfsiz"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 15,
+                title: "Variant № 15",
+                questions: [
+                    {
+                        question: "1. Zardushtiylik ta'limoti haqida ma'lumot bering.",
+                        options: [
+                            "A) Butparastlik",
+                            "B) Ahura Mazda, yaxshi fikr, so'z, ish, oxirat e'tiqodi",
+                            "C) Faqat Hindistonda",
+                            "D) Islomning bir qismi"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Sunniylik va shialik yo'nalishlarining paydo bo'lishi va ular e'tiqodidagi farqlar va Moturidiylik va ash'ariylik maktablari haqida ma'lumot bering.",
+                        options: [
+                            "A) Hech qanday farq yo'q",
+                            "B) Xalifa tanlash, imomat, aqida maktablari",
+                            "C) Faqat marosimlarda farq",
+                            "D) Barchasi bir xil"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Islom dinining paydo bo'lishi va rivojlanishi.",
+                        options: [
+                            "A) 10-asrda",
+                            "B) 7-asrda Arabistonda, keyin tarqalishi",
+                            "C) Faqat Arabistonda qolgan",
+                            "D) Boshqa dinlardan o'zgartirilgan"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 16,
+                title: "Variant № 16",
+                questions: [
+                    {
+                        question: "1. Zardushtiylik dinining vujudga kelishi haqida ma'lumot bering.",
+                        options: [
+                            "A) 19-asrda",
+                            "B) Qadimgi Eron, Zaratushtra",
+                            "C) Arabistonda",
+                            "D) Xitoyda"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Islom dinining paydo bo'lishi haqida ma'lumot bering.",
+                        options: [
+                            "A) 7-asrda Muhammad (s.a.v.) vahiy olgan davrda Arabistonda boshlangan",
+                            "B) 5-asrda Hindistonda paydo bo'lgan",
+                            "C) Yahudiylikning bir bo'limi sifatida shakllangan",
+                            "D) Xristianlikdan keyin 12-asrda vujudga kelgan"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "3. O'zbekistonda vijdon erkinligini ta'minlanishi.",
+                        options: [
+                            "A) Ta'minlanmaydi",
+                            "B) Konstitutsiya, diniy tashkilotlar erkinligi",
+                            "C) Faqat bitta din ruxsat etilgan",
+                            "D) Hech qanday huquq yo'q"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 17,
+                title: "Variant № 17",
+                questions: [
+                    {
+                        question: "1. Islom dinining paydo bo'lishi haqida ma'lumot bering.",
+                        options: [
+                            "A) 7-asrda Muhammad (s.a.v.) vahiy olgan davrda Arabistonda boshlangan",
+                            "B) 5-asrda Hindistonda paydo bo'lgan",
+                            "C) Yahudiylikning bir bo'limi sifatida shakllangan",
+                            "D) Xristianlikdan keyin 12-asrda vujudga kelgan"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "2. Zardushtiylik dinining vujudga kelishi haqida yozing.",
+                        options: [
+                            "A) 19-asrda",
+                            "B) Qadimgi Eron, Zaratushtra",
+                            "C) Arabistonda",
+                            "D) Xitoyda"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Konfutsiylik ta'limoti va uning Xitoy milliy diniga aylanish jarayonlari.",
+                        options: [
+                            "A) Hind dini",
+                            "B) Axloq, me'yorlar, davlat diniga aylantirilishi",
+                            "C) Arab ta'limoti",
+                            "D) Butparastlik"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 18,
+                title: "Variant № 18",
+                questions: [
+                    {
+                        question: "1. Xristianlikning paydo bo'lishi, aqidalari, asosiy yo'nalishlari, ta'limotlari va manbalari haqida yozing.",
+                        options: [
+                            "A) 7-asrda Arabistonda",
+                            "B) 1-asrda Iso Masih, Trinitet, Katolitsizm, Pravoslaviye, Protestanism, Injil",
+                            "C) Faqat Sharqda tarqalgan",
+                            "D) Buddaviylikdan kelib chiqqan"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Buddaviylik dini haqida ma'lumot bering.",
+                        options: [
+                            "A) Faqat Tibetda",
+                            "B) Siddharta Gautama, To'rt olg'a haqiqat, Nirvana, Tripitaka",
+                            "C) Islomning bir qismi",
+                            "D) Xitoy milliy dini"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Hanafiy mazhabi rivojida Markaziy Osiyo faqihlarining roli va hissasi.",
+                        options: [
+                            "A) Hech qanday roli yo'q",
+                            "B) Abu Hanifa, Markaziy Osiyoda mazhabning tarqalishi",
+                            "C) Faqat Arabiston faqihlari",
+                            "D) Barcha mazhablar bir xil"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 19,
+                title: "Variant № 19",
+                questions: [
+                    {
+                        question: "1. Islom dinining besh farzi haqida ma'lumot bering.",
+                        options: [
+                            "A) 3 ta farz bor",
+                            "B) Kalimai Shahodat, Namoz, Ro'za, Zakot, Haj",
+                            "C) Faqat namoz",
+                            "D) Barcha dinlar bir xil"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Siddharta Gautama ta'limoti haqida ma'lumot bering.",
+                        options: [
+                            "A) Arab payg'ambari",
+                            "B) To'rt olg'a haqiqat, Sakkiz qirrali yo'l",
+                            "C) Xitoy faylasufi",
+                            "D) Yahudiy payg'ambari"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Axborot urushi va uning mazmuni.",
+                        options: [
+                            "A) Harbiy urush",
+                            "B) Ma'lumotni boshqarish, g'oyaviy ta'sir, manipulyatsiya",
+                            "C) Iqtisodiy kurash",
+                            "D) Sport musobaqasi"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                id: 20,
+                title: "Variant № 20",
+                questions: [
+                    {
+                        question: "1. Yahudiylik dinining muqaddas kitobi, ta'limoti, an'ana va marosimlari haqida ma'lumot bering.",
+                        options: [
+                            "A) Avesto asosiy kitob",
+                            "B) Tavrot (Tora), diniy qonunlar, Shabbat, Pasxa",
+                            "C) Injil va Pravoslav marosimlari",
+                            "D) Tripitaka va ibodat"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "2. Xristianlik dinining shakllanishi va rivojlanishi haqida ma'lumot bering.",
+                        options: [
+                            "A) 10-asrda boshlangan",
+                            "B) 1-asrda Iso Masih, Rim imperiyasi, tarqalishi",
+                            "C) Faqat Arabistonda",
+                            "D) Buddaviylikdan kelib chiqqan"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "3. Axborot urushi va uning mazmuni.",
+                        options: [
+                            "A) Harbiy urush",
+                            "B) Ma'lumotni boshqarish, g'oyaviy ta'sir, manipulyatsiya",
+                            "C) Iqtisodiy kurash",
+                            "D) Sport musobaqasi"
+                        ],
+                        correct: 1
+                    }
+                ]
+            }
+        ];
+
+        // DOM elementlari
+        const variantsGrid = document.getElementById('variantsGrid');
+        const testContainer = document.getElementById('testContainer');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const variantTitle = document.getElementById('variantTitle');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const currentQuestion = document.getElementById('currentQuestion');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const scoreValue = document.getElementById('scoreValue');
+        const scoreText = document.getElementById('scoreText');
+        const correctCount = document.getElementById('correctCount');
+        const incorrectCount = document.getElementById('incorrectCount');
+        const testTime = document.getElementById('testTime');
+        const resultVariant = document.getElementById('resultVariant');
+        const restartBtn = document.getElementById('restartBtn');
+        const homeBtn = document.getElementById('homeBtn');
+        const scoreCircle = document.getElementById('scoreCircle');
+        const backToMenuBtn = document.getElementById('backToMenuBtn');
+
+        // Test holati
+        let currentTest = null;
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let testStartTime = null;
+        let testTimer = null;
+
+        // Variantlarni yuklash
+        function loadVariants() {
+            variantsGrid.innerHTML = '';
+            
+            testData.forEach((variant, index) => {
+                const card = document.createElement('div');
+                card.className = 'variant-card fade-in';
+                card.style.animationDelay = `${index * 0.05}s`;
+                
+                card.innerHTML = `
+                    <div class="variant-number">${variant.id}</div>
+                    <h3>${variant.title}</h3>
+                    <p>Ushbu variantda diniy bilimlarga oid ${variant.questions.length} ta savol mavjud.</p>
+                    <button class="start-btn" data-id="${variant.id}">
+                        <i class="fas fa-play-circle"></i> Testni Boshlash
+                    </button>
+                `;
+                
+                variantsGrid.appendChild(card);
+            });
+            
+            // Testni boshlash tugmalariga hodisa qo'shish
+            document.querySelectorAll('.start-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const variantId = parseInt(this.getAttribute('data-id'));
+                    startTest(variantId);
+                });
+            });
+        }
+
+        // Testni boshlash
+        function startTest(variantId) {
+            currentTest = testData.find(v => v.id === variantId);
+            currentQuestionIndex = 0;
+            userAnswers = new Array(currentTest.questions.length).fill(null);
+            
+            // UI ni yangilash
+            variantsGrid.style.display = 'none';
+            testContainer.style.display = 'block';
+            resultsContainer.style.display = 'none';
+            
+            variantTitle.textContent = currentTest.title;
+            
+            // Test vaqtini boshlash
+            testStartTime = new Date();
+            clearInterval(testTimer);
+            testTimer = setInterval(updateTestTime, 1000);
+            
+            loadQuestion();
+        }
+
+        // Savolni yuklash
+        function loadQuestion() {
+            const question = currentTest.questions[currentQuestionIndex];
+            
+            questionText.textContent = question.question;
+            currentQuestion.textContent = currentQuestionIndex + 1;
+            
+            // Variantlarni yuklash
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[currentQuestionIndex] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.innerHTML = `
+                    <div class="option-letter">${letters[index]}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Tugmalarni yangilash
+            prevBtn.disabled = currentQuestionIndex === 0;
+            
+            if (currentQuestionIndex === currentTest.questions.length - 1) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'flex';
+            } else {
+                nextBtn.style.display = 'flex';
+                submitBtn.style.display = 'none';
+            }
+        }
+
+        // Variantni tanlash
+        function selectOption(optionIndex) {
+            // Barcha variantlardan tanlangan klassni olib tashlash
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Tanlangan variantga klass qo'shish
+            document.querySelectorAll('.option')[optionIndex].classList.add('selected');
+            
+            // Javobni saqlash
+            userAnswers[currentQuestionIndex] = optionIndex;
+        }
+
+        // Oldingi savol
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        });
+
+        // Keyingi savol
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < currentTest.questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            }
+        });
+
+        // Bosh menyuga qaytish (test davomida)
+        backToMenuBtn.addEventListener('click', () => {
+            if (confirm("Testni tark etmoqchimisiz? Barcha javoblaringiz saqlanmaydi.")) {
+                goToMainMenu();
+            }
+        });
+
+        // Bosh menyuga qaytish funksiyasi
+        function goToMainMenu() {
+            testContainer.style.display = 'none';
+            resultsContainer.style.display = 'none';
+            variantsGrid.style.display = 'grid';
+            clearInterval(testTimer);
+            loadVariants();
+        }
+
+        // Testni tugatish
+        submitBtn.addEventListener('click', showResults);
+
+        // Natijalarni ko'rsatish
+        function showResults() {
+            clearInterval(testTimer);
+            
+            // To'g'ri javoblarni hisoblash
+            let correct = 0;
+            currentTest.questions.forEach((question, index) => {
+                if (userAnswers[index] === question.correct) {
+                    correct++;
+                }
+            });
+            
+            const score = Math.round((correct / currentTest.questions.length) * 100);
+            
+            // UI ni yangilash
+            testContainer.style.display = 'none';
+            resultsContainer.style.display = 'block';
+            
+            scoreValue.textContent = `${score}%`;
+            correctCount.textContent = correct;
+            incorrectCount.textContent = currentTest.questions.length - correct;
+            resultVariant.textContent = currentTest.title;
+            
+            // Baholash matni
+            let scoreMessage = "";
+            if (score >= 90) scoreMessage = "A'lo! Juda yaxshi!";
+            else if (score >= 70) scoreMessage = "Yaxshi!";
+            else if (score >= 50) scoreMessage = "Qoniqarli";
+            else scoreMessage = "Qoniqarsiz, yana o'rganing";
+            
+            scoreText.textContent = scoreMessage;
+            
+            // Progress doirasi
+            const circle = scoreCircle;
+            circle.style.background = `conic-gradient(var(--success) 0% ${score}%, #eee ${score}% 100%)`;
+            
+            // Animatsiya
+            resultsContainer.classList.add('fade-in');
+        }
+
+        // Test vaqtini yangilash
+        function updateTestTime() {
+            if (!testStartTime) return;
+            
+            const now = new Date();
+            const diff = Math.floor((now - testStartTime) / 1000);
+            const minutes = Math.floor(diff / 60);
+            const seconds = diff % 60;
+            
+            testTime.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        }
+
+        // Qayta boshlash
+        restartBtn.addEventListener('click', () => {
+            if (currentTest) {
+                startTest(currentTest.id);
+            }
+        });
+
+        // Bosh menyuga qaytish (natijalardan)
+        homeBtn.addEventListener('click', goToMainMenu);
+
+        // Dasturni ishga tushirish
+        document.addEventListener('DOMContentLoaded', () => {
+            loadVariants();
+            
+            // Boshlang'ich animatsiya
+            document.querySelectorAll('.variant-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.05}s`;
+            });
+        });
+    </script>
+</body>
+</html>
